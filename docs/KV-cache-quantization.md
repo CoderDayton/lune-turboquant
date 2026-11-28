@@ -41,6 +41,8 @@ dimensions that are not multiples of 128 are zero-padded to the next multiple
 of 128 for turbo types. MLA models have no separate V cache (V is a view of
 K), so V rotation and padding are skipped for them.
 
+With TurboQuant enabled, Hy4 Flash uses an F16 indexer cache for its pooled gates and values. Its attention cache uses the requested TurboQuant type.
+
 ## Environment knobs
 
 | Variable                        | Default | Effect                                                          |
