@@ -253,16 +253,16 @@ llama_model_laguna::graph::graph(const llm_graph_params & params) : llm_graph_co
             }
             cb(cur, "attn_gated", il);
 
+            // When unmasked nextn extraction is on (DFlash needs the pre-norm
+            // hidden state for every token), defer the output-row gather to
+            // after the final-norm capture below (qwen35 pattern).
+            if (il == n_layer - 1 && inp_out_ids && cparams.embeddings_nextn_masked) {
+                cur   = ggml_get_rows(ctx0,   cur, inp_out_ids);
+                inpSA = ggml_get_rows(ctx0, inpSA, inp_out_ids);
+            }
+
             cur = build_lora_mm(model.layers[il].wo, cur);
             cb(cur, "attn_o_proj", il);
-        }
-
-        // When unmasked nextn extraction is on (DFlash needs the pre-norm
-        // hidden state for every token), defer the output-row gather to
-        // after the final-norm capture below (qwen35 pattern).
-        if (il == n_layer - 1 && inp_out_ids && cparams.embeddings_nextn_masked) {
-            cur   = ggml_get_rows(ctx0,   cur, inp_out_ids);
-            inpSA = ggml_get_rows(ctx0, inpSA, inp_out_ids);
         }
 
         ggml_tensor * ffn_inp = ggml_add(ctx0, cur, inpSA);

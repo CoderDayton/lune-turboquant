@@ -1412,6 +1412,7 @@ f16vec4 dequantFuncNVFP4_v(const in decodeBufNVFP4 bl, const in uint blockCoords
 }
 #endif
 
+
 // TurboQuant blocks: values stay in the WHT-rotated domain, the graph handles rotation.
 // Turbo FA K/V in flash_attn_cm2.comp uses these, so they are not guarded by DATA_A_*.
 const float turbo2_centroids[4] = float[4](-0.133462, -0.039994, 0.039994, 0.133462);
@@ -1488,6 +1489,19 @@ f16vec4 dequantFuncTURBO4_0_v(const in decodeBufTURBO4_0 bl, const in uint block
                         turbo4_centroids[b1 & 0xF], turbo4_centroids[b1 >> 4]);
     return f16vec4(c * float(bl.block.norm));
 }
+
+
+#if defined(DATA_A_F8_E4M3)
+layout(buffer_reference, std430, buffer_reference_align = 1) buffer decodeBufF8_E4M3 {
+   uint8_t block;
+};
+
+float16_t dequantFuncF8_E4M3(const in decodeBufF8_E4M3 bl, const in uint blockCoords[2], const in uint coordInBlock[2])
+{
+    return float16_t(e4m3_to_fp32(bl.block));
+}
+#endif
+
 
 #if defined(DATA_A_Q1_0)
 #define dequantFuncA dequantFuncQ1_0
@@ -1571,4 +1585,6 @@ f16vec4 dequantFuncTURBO4_0_v(const in decodeBufTURBO4_0 bl, const in uint block
 #define dequantFuncA dequantFuncTURBO3_0
 #elif defined(DATA_A_F32)
 #define dequantFuncA dequantFuncF32
+#elif defined(DATA_A_F8_E4M3)
+#define dequantFuncA dequantFuncF8_E4M3
 #endif

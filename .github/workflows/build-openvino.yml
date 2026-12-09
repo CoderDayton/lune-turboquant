@@ -48,9 +48,9 @@ jobs:
       cancel-in-progress: false
 
     env:
-      # Sync versions in build-openvino.yml, build-self-hosted.yml, release.yml, build-cache.yml, .devops/openvino.Dockerfile
-      OPENVINO_VERSION_MAJOR: "2026.0"
-      OPENVINO_VERSION_FULL: "2026.0.0.20965.c6d6a13a886"
+      # Sync versions in build-openvino.yml, release.yml, release-publish.yml, build-cache.yml, .devops/openvino.Dockerfile, docs/backend/OPENVINO.md
+      OPENVINO_VERSION_MAJOR: "2026.5"
+      OPENVINO_VERSION_FULL: "2026.5.0.23836.73088206582"
 
     steps:
       - name: Clone

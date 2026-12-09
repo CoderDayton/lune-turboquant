@@ -6,16 +6,18 @@
 
 <b>TurboQuant KV cache compression for llama.cpp</b>
 
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://img.shields.io/github/actions/workflow/status/CoderDayton/lune-turboquant/build-cpu.yml?branch=main&label=CI)](https://github.com/CoderDayton/lune-turboquant/actions/workflows/build-cpu.yml)
 [![Upstream](https://img.shields.io/badge/upstream-ggml--org%2Fllama.cpp-informational)](https://github.com/ggml-org/llama.cpp)
 [![Last commit](https://img.shields.io/github/last-commit/CoderDayton/lune-turboquant)](https://github.com/CoderDayton/lune-turboquant/commits/main)
 
+
 </div>
 
 A fork of [llama.cpp](https://github.com/ggml-org/llama.cpp) that adds TurboQuant KV cache compression and WHT-rotated weight quantization.
 
-Synced with upstream `llama.cpp` as of `0c2209c88` (2026-11-28).
+Synced with upstream `llama.cpp` as of `d26407674` (2026-12-08).
 
 ## TurboQuant
 
